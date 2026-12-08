@@ -1,3 +1,4 @@
+import os
 import requests
 from flask import Flask, render_template, request, redirect, url_for, flash
 
@@ -9,14 +10,31 @@ app.secret_key = "rt0705"  # nécessaire pour les messages flash
 SUPPORTS = ["DVD", "Blu-ray", "Numérique"]
 
 
+def personne(texte):
+    # "Robert De Niro" -> prénom "Robert", nom "De Niro"
+    morceaux = texte.strip().split(" ", 1)
+    if len(morceaux) == 1:
+        return {"nom": morceaux[0], "prenom": ""}
+    return {"nom": morceaux[1].strip(), "prenom": morceaux[0]}
+
+
 def lire_formulaire():
     film = {}
-    for champ in ["titre", "realisateur", "annee", "genre", "duree", "support"]:
+    for champ in ["titre", "annee", "genre", "duree", "support"]:
         film[champ] = request.form.get(champ, "").strip()
 
     # le formulaire envoie du texte, l'API attend des nombres
     film["annee"] = int(film["annee"]) if film["annee"].isdigit() else None
     film["duree"] = int(film["duree"]) if film["duree"].isdigit() else None
+
+    film["realisateur"] = {
+        "nom": request.form.get("realisateur_nom", "").strip(),
+        "prenom": request.form.get("realisateur_prenom", "").strip(),
+    }
+
+    # un acteur par ligne
+    lignes = request.form.get("acteurs", "").splitlines()
+    film["acteurs"] = [personne(ligne) for ligne in lignes if ligne.strip()]
     return film
 
 
@@ -31,6 +49,7 @@ def liste():
         "titre": request.args.get("titre", ""),
         "genre": request.args.get("genre", ""),
         "support": request.args.get("support", ""),
+        "acteur": request.args.get("acteur", ""),
     }
     films = api_client.lister_films(criteres)
     return render_template("liste.html", films=films, criteres=criteres, supports=SUPPORTS)
@@ -94,4 +113,4 @@ def api_indisponible(e):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=os.environ.get("FLASK_DEBUG") == "1")

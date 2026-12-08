@@ -6,6 +6,7 @@
 <form method="get" class="recherche">
     <input type="text" name="titre" placeholder="Titre" value="{{ criteres.titre }}">
     <input type="text" name="genre" placeholder="Genre" value="{{ criteres.genre }}">
+    <input type="text" name="acteur" placeholder="Acteur" value="{{ criteres.acteur }}">
     <select name="support">
         <option value="">Tous les supports</option>
         {% for s in supports %}
@@ -28,7 +29,7 @@
         {% for film in films %}
         <tr>
             <td><a href="{{ url_for('detail', id_film=film.id) }}">{{ film.titre }}</a></td>
-            <td>{{ film.realisateur }}</td>
+            <td>{{ film.realisateur.prenom }} {{ film.realisateur.nom }}</td>
             <td>{{ film.annee }}</td>
             <td>{{ film.genre }}</td>
             <td>{{ film.support }}</td>

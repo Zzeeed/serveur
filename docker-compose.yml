@@ -33,6 +33,7 @@ services:
       - ../API/app:/app
     environment:
       - MONGO_URL=mongodb://root:example@mongo:27017/
+      - FLASK_DEBUG=0
     depends_on:
       - mongo
     networks:
@@ -48,6 +49,7 @@ services:
       - ./app:/app
     environment:
       - API_URL=http://api:5000
+      - FLASK_DEBUG=0
     depends_on:
       - api
     networks:

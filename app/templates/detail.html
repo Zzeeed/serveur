@@ -6,7 +6,15 @@
 <h1>{{ film.titre }}</h1>
 
 <dl class="fiche">
-    <dt>Réalisateur</dt> <dd>{{ film.realisateur }}</dd>
+    <dt>Réalisateur</dt> <dd>{{ film.realisateur.prenom }} {{ film.realisateur.nom }}</dd>
+    <dt>Acteurs</dt>
+    <dd>
+        {% for a in film.acteurs %}
+            {{ a.prenom }} {{ a.nom }}{% if not loop.last %},{% endif %}
+        {% else %}
+            non renseignés
+        {% endfor %}
+    </dd>
     <dt>Année</dt>       <dd>{{ film.annee }}</dd>
     <dt>Genre</dt>       <dd>{{ film.genre }}</dd>
     <dt>Durée</dt>       <dd>{% if film.duree %}{{ film.duree }} min{% else %}non renseignée{% endif %}</dd>

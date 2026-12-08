@@ -9,12 +9,21 @@
     <p class="erreur">{{ erreur }}</p>
 {% endif %}
 
+{% set real = film.realisateur or {} %}
+
 <form method="post" class="formulaire">
     <label>Titre *
         <input type="text" name="titre" value="{{ film.titre or '' }}" required>
     </label>
-    <label>Réalisateur *
-        <input type="text" name="realisateur" value="{{ film.realisateur or '' }}" required>
+    <label>Prénom du réalisateur
+        <input type="text" name="realisateur_prenom" value="{{ real.prenom or '' }}">
+    </label>
+    <label>Nom du réalisateur *
+        <input type="text" name="realisateur_nom" value="{{ real.nom or '' }}" required>
+    </label>
+    <label>Acteurs (un par ligne, prénom puis nom)
+        <textarea name="acteurs" rows="5">{% for a in film.acteurs or [] %}{{ (a.prenom ~ ' ' ~ a.nom) | trim }}
+{% endfor %}</textarea>
     </label>
     <label>Année *
         <input type="number" name="annee" value="{{ film.annee or '' }}" required>
