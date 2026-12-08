@@ -4,17 +4,17 @@ Projet RT0705, M1 RT (URCA).
 
 Application web de gestion d'une collection de films en 3 tiers, avec Docker. Le projet est en deux dépôts :
 
-- `rt0705-serveur` (ici) : le site web (tiers présentation), le Dockerfile et le docker-compose
-- `rt0705-api` : l'API REST et la base MongoDB (tiers données)
+- `serveur` (ici) : le site web (tiers présentation), le Dockerfile et le docker-compose
+- `API` : l'API REST et la base MongoDB (tiers données)
 
-Le détail de l'API et du format des données est dans le README de `rt0705-api`.
+Le détail de l'API et du format des données est dans le README de `API`.
 
 ## Lancement
 
 ```bash
 mkdir rt0705 && cd rt0705
-git clone https://github.com/<compte>/rt0705-serveur.git serveur
-git clone https://github.com/<compte>/rt0705-api.git API
+git clone https://github.com/Zzeeed/serveur.git serveur
+git clone https://github.com/Zzeeed/API.git API
 cd serveur
 docker compose up -d --build
 ```
