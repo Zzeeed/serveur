@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block contenu %}
+<h1>Mes films</h1>
+
+<form method="get" class="recherche">
+    <input type="text" name="titre" placeholder="Titre" value="{{ criteres.titre }}">
+    <input type="text" name="genre" placeholder="Genre" value="{{ criteres.genre }}">
+    <select name="support">
+        <option value="">Tous les supports</option>
+        {% for s in supports %}
+            <option value="{{ s }}" {% if s == criteres.support %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Rechercher</button>
+    <a href="{{ url_for('liste') }}">Effacer</a>
+</form>
+
+{% if films %}
+    <table>
+        <tr>
+            <th>Titre</th>
+            <th>Réalisateur</th>
+            <th>Année</th>
+            <th>Genre</th>
+            <th>Support</th>
+        </tr>
+        {% for film in films %}
+        <tr>
+            <td><a href="{{ url_for('detail', id_film=film.id) }}">{{ film.titre }}</a></td>
+            <td>{{ film.realisateur }}</td>
+            <td>{{ film.annee }}</td>
+            <td>{{ film.genre }}</td>
+            <td>{{ film.support }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p class="total">{{ films | length }} film(s)</p>
+{% else %}
+    <p>Aucun film trouvé.</p>
+{% endif %}
+{% endblock %}

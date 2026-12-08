@@ -1,0 +1,60 @@
+services:
+  mongo:
+    image: mongo
+    container_name: mongo
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=example
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - videotheque-net
+
+  mongo-express:
+    image: mongo-express
+    container_name: mongo-express
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_URL=mongodb://root:example@mongo:27017/
+    depends_on:
+      - mongo
+    networks:
+      - videotheque-net
+
+  api:
+    build: .
+    image: rt0705-flask
+    container_name: api
+    ports:
+      - "5001:5000"
+    volumes:
+      - ../API/app:/app
+    environment:
+      - MONGO_URL=mongodb://root:example@mongo:27017/
+    depends_on:
+      - mongo
+    networks:
+      - videotheque-net
+
+  serveur:
+    build: .
+    image: rt0705-flask
+    container_name: serveur
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./app:/app
+    environment:
+      - API_URL=http://api:5000
+    depends_on:
+      - api
+    networks:
+      - videotheque-net
+
+networks:
+  videotheque-net:
+
+volumes:
+  mongo-data:

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ film.titre }}{% endblock %}
+
+{% block contenu %}
+<h1>{{ film.titre }}</h1>
+
+<dl class="fiche">
+    <dt>Réalisateur</dt> <dd>{{ film.realisateur }}</dd>
+    <dt>Année</dt>       <dd>{{ film.annee }}</dd>
+    <dt>Genre</dt>       <dd>{{ film.genre }}</dd>
+    <dt>Durée</dt>       <dd>{% if film.duree %}{{ film.duree }} min{% else %}non renseignée{% endif %}</dd>
+    <dt>Support</dt>     <dd>{{ film.support }}</dd>
+</dl>
+
+<div class="actions">
+    <a href="{{ url_for('modifier', id_film=film.id) }}" class="bouton">Modifier</a>
+    <form method="post" action="{{ url_for('supprimer', id_film=film.id) }}"
+          onsubmit="return confirm('Supprimer ce film ?')">
+        <button type="submit" class="danger">Supprimer</button>
+    </form>
+    <a href="{{ url_for('liste') }}">Retour à la liste</a>
+</div>
+{% endblock %}

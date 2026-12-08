@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ titre_page }}{% endblock %}
+
+{% block contenu %}
+<h1>{{ titre_page }}</h1>
+
+{% if erreur %}
+    <p class="erreur">{{ erreur }}</p>
+{% endif %}
+
+<form method="post" class="formulaire">
+    <label>Titre *
+        <input type="text" name="titre" value="{{ film.titre or '' }}" required>
+    </label>
+    <label>Réalisateur *
+        <input type="text" name="realisateur" value="{{ film.realisateur or '' }}" required>
+    </label>
+    <label>Année *
+        <input type="number" name="annee" value="{{ film.annee or '' }}" required>
+    </label>
+    <label>Genre *
+        <input type="text" name="genre" value="{{ film.genre or '' }}" required>
+    </label>
+    <label>Durée (minutes)
+        <input type="number" name="duree" value="{{ film.duree or '' }}" min="1">
+    </label>
+    <label>Support *
+        <select name="support" required>
+            {% for s in supports %}
+                <option value="{{ s }}" {% if s == film.support %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <div class="actions">
+        <button type="submit">Enregistrer</button>
+        <a href="{{ url_for('liste') }}">Annuler</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,137 @@
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f6f4ef;
+    color: #222;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 32px;
+    background: #222;
+}
+
+header a {
+    color: #eee;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+header .logo {
+    margin-left: 0;
+    font-family: Georgia, serif;
+    font-size: 1.4em;
+}
+
+main {
+    max-width: 860px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+a {
+    color: #7a1f1f;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th, td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #eae6dc;
+}
+
+input, select, button {
+    font: inherit;
+    padding: 6px 8px;
+}
+
+button, .bouton {
+    background: #7a1f1f;
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button.danger {
+    background: #555;
+}
+
+.recherche {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.recherche input {
+    flex: 1;
+    min-width: 0;
+}
+
+.formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+}
+
+.formulaire label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fiche {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 8px;
+    background: #fff;
+    padding: 16px;
+}
+
+.fiche dt {
+    color: #666;
+}
+
+.fiche dd {
+    margin: 0;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.message {
+    background: #e3eedd;
+    padding: 10px;
+}
+
+.erreur {
+    background: #f3dede;
+    padding: 10px;
+}
+
+.total {
+    color: #666;
+}
