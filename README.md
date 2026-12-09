@@ -1,4 +1,4 @@
-# RT0705 - Gestion d'une vidéothèque
+# RT0705  Gestion d'une vidéothèque
 
 Projet RT0705, M1 RT (URCA).
 
